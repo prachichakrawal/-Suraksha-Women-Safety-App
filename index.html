@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraksha 🛡️</title>
+    <!-- CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- ========== HEADER ========== -->
+        <header class="app-header">
+            <div class="header-left">
+                <span class="shield-icon">🛡️</span>
+                <span class="app-name">Suraksha</span>
+            </div>
+            <div class="header-right">
+                <button class="profile-btn" onclick="showScreen('profile')">👤</button>
+            </div>
+        </header>
+
+        <!-- ========== MAIN CONTENT ========== -->
+        <main class="main-content">
+
+            <!-- ===== SCREEN 1: HOME ===== -->
+            <div class="screen active" id="home-screen">
+
+                <!-- Safety Score Card -->
+                <div class="safety-card">
+                    <div class="location-row">
+                        <span>📍</span>
+                        <span id="user-location">Detecting Location...</span>
+                    </div>
+                    <div class="score-circle">
+                        <span class="score-number" id="safety-score">72</span>
+                        <span class="score-label">/100</span>
+                    </div>
+                    <p class="score-message" id="score-message">
+                        🟡 Moderate — Be alert (Savdhaan rahein)
+                    </p>
+                </div>
+
+                <!-- Quick Actions -->
+                <section class="quick-actions">
+                    <h3 class="section-title">Quick Actions</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn sos-btn" onclick="showScreen('sos')">
+                            <span class="btn-icon">🚨</span>
+                            <span class="btn-text">SOS</span>
+                        </button>
+                        <button class="action-btn call-btn" onclick="showScreen('fakecall')">
+                            <span class="btn-icon">📞</span>
+                            <span class="btn-text">Fake Call</span>
+                        </button>
+                        <button class="action-btn route-btn" onclick="showScreen('map')">
+                            <span class="btn-icon">🗺️</span>
+                            <span class="btn-text">Safe Route</span>
+                        </button>
+                        <button class="action-btn checkin-btn" onclick="showScreen('checkin')">
+                            <span class="btn-icon">⏱️</span>
+                            <span class="btn-text">Check-in</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Extra Feature Buttons -->
+                <section class="quick-actions">
+                    <h3 class="section-title">More Features</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn detector-btn" onclick="showScreen('detector')">
+                            <span class="btn-icon">🕵️</span>
+                            <span class="btn-text">Follow Detector</span>
+                        </button>
+                        <button class="action-btn video-btn" onclick="showScreen('videocall')">
+                            <span class="btn-icon">🎥</span>
+                            <span class="btn-text">Fake Video</span>
+                        </button>
+                        <button class="action-btn journey-btn" onclick="showScreen('journey')">
+                            <span class="btn-icon">🚶</span>
+                            <span class="btn-text">Journey</span>
+                        </button>
+                        <button class="action-btn community-btn" onclick="showScreen('community')">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-text">Community</span>
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+            <!-- ===== HOME SCREEN END ===== -->
+
+            <!-- ===== SCREEN 2: SOS ===== -->
+            <div class="screen" id="sos-screen">
+                <div class="card text-center">
+                    <button class="back-btn" onclick="showScreen('home')">← Back</button>
+                    <h2 style="color: var(--red); font-size: 24px; margin-top: 10px;">
+                        🚨 SOS ALERT
+                    </h2>
+                    <p class="text-gray mt-8">
+                        Alert will be sent after countdown
+                    </p>
+                    <div id="sos-countdown" style="
+                        font-size: 80px;
+                        font-weight: 900;
+                        color: var(--red);
+                        margin: 20px 0;
+                        animation: pulse 1s infinite;
+                    ">5</div>
+                    <button class="btn-danger" onclick="startSOS()">
+                        🚨 Send SOS Now
+                    </button>
+                    <button id="sos-cancel-btn"
+                        class="btn-primary mt-16"
+                        onclick="cancelSOS()"
+                        style="display:none; background: var(--gray);">
+                        ❌ Cancel
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== SCREEN 3: FAKE CALL ===== -->
+            <div class="screen" id="fakecall-screen">
+                <div class="card">
+                    <button class="back-btn" onclick="showScreen('home')">← Back</button>
+                    <h2 class="text-center mt-8" style="color: var(--purple-light);">📞 Fake Call</h2>
+                    <p class="text-gray text-center mt-8">Set caller and delay</p>
+
+                    <!-- Caller Selection -->
+                    <div class="mt-16">
+                        <label class="input-label">Caller Name:</label>
+                        <select id="caller-name" class="input-field">
+                            <option value="Mummy">👩 Mummy</option>
+                            <option value="Papa">👨 Papa</option>
+                            <option value="Best Friend">👧 Best Friend</option>
+                            <option value="Police Officer">👮 Police Officer</option>
+                            <option value="Custom">✏️ Custom...</option>
+                        </select>
+                    </div>
+
+                    <div class="mt-16" id="custom-name-div" style="display:none;">
+                        <label class="input-label">Custom Name:</label>
+                        <input type="text" id="custom-caller" class="input-field" placeholder=" Write Name...">
+                    </div>
+
+                    <!-- Delay Selection -->
+                    <div class="mt-16">
+                        <label class="input-label">Call kab aaye?</label>
+                        <div class="delay-options">
+                            <button class="delay-btn active" onclick="setDelay(0, this)">Now</button>
+                            <button class="delay-btn" onclick="setDelay(30, this)">30 sec</button>
+                            <button class="delay-btn" onclick="setDelay(120, this)">2 min</button>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary mt-16" onclick="initiateFakeCall()">
+                        📞 Start Fake call
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== SCREEN 4: FAKE CALL INCOMING ===== -->
+            <div class="screen" id="fakecall-incoming-screen">
+                <div class="fake-call-screen">
+                    <div class="fake-call-top">
+                        <p class="fake-call-label">Incoming Call...</p>
+                        <div class="fake-caller-avatar">👩</div>
+                        <h2 class="fake-caller-name" id="incoming-caller-name">Mummy</h2>
+                        <p class="fake-call-number">+91 98765 43210</p>
+                    </div>
+                    <div class="fake-call-actions">
+                        <button class="call-action-btn decline-btn" onclick="endFakeCall()">
+                            📵
+                            <span>Decline</span>
+                        </button>
+                        <button class="call-action-btn accept-btn" onclick="acceptFakeCall()">
+                            📞
+                            <span>Accept</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SCREEN 5: FAKE VIDEO CALL ===== -->
+            <div class="screen" id="videocall-screen">
+                <div class="card">
+                    <button class="back-btn" onclick="showScreen('home')">← Back</button>
+                    <h2 class="text-center mt-8" style="color: var(--purple-light);">🎥 Fake Video Call</h2>
+                    <p class="text-gray text-center mt-8"> Show Realistic video call</p>
+
+                    <div class="video-call-container mt-16">
+                        <!-- Fake video background -->
+                        <div class="fake-video-bg">
+                            <div class="fake-video-person">👩</div>
+                            <p style="color:white; font-size:12px;">Mummy</p>
+                        </div>
+                        <!-- Self video small -->
+                        <div class="self-video">
+                            <div style="font-size: 20px;">🤳</div>
+                        </div>
+                    </div>
+
+                    <div class="video-call-controls mt-16">
+                        <button class="video-ctrl-btn" onclick="showScreen('home')">📵</button>
+                        <button class="video-ctrl-btn">🔇</button>
+                        <button class="video-ctrl-btn">📷</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SCREEN 6: MAP ===== -->
+            <div class="screen" id="map-screen">
+                <div class="card">
+                    <button class="back-btn" onclick="showScreen('home')">← Back</button>
+                    <h2 class="text-center mt-8" style="color: var(--purple-light);">🗺️ Safety Map</h2>
+                </div>
+                <div id="map" style="height: 400px; border-radius: 16px; margin: 0 4px;"></div>
+                <div class="card mt-16">
+                    <h3 style="color: var(--green);">🏥 Nearby Safe Places</h3>
+                    <div id="safe-places-list" class="mt-8">
+                        <p class="text-gray">will show after location detection.....</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SCREEN 7: JOURNEY TRACKER ===== -->
+            <div class="screen" id="journey-screen">
+                <div class="card">
+                    <button class="back-btn" onclick="showScreen('home')">← Back</button>
+                    <h2 class="text-center mt-8" style="color: var(--purple-light);">🚶 Journey Tracker</h2>
+                    <p class="text-gray text-center mt-8">Set Destination — </p>
+
+                    <div class="mt-16">
+                        <label class="input-label">Destination:</label>
+                        <input type="text" id="journey-destination" class="input-field" placeholder="Kahan ja rahi ho?">
+                    </div>
+                    <div class="mt-16">
+                        <label class="input-label">Expected Time (minutes):</label>
+                        <input type="number" id="journey-time" class="input-field" placeholder="45" value="30">
+                    </div>
+                    <button class="btn-primary mt-16" onclick="startJourney()">
+                        🚶 Journey Start Karo
+                    </button>
+
+                    <!-- Active Journey Status -->
+                    <div id="journey-status" style="display:none;" class="mt-16">
+                        <div style="background: var(--green); border-radius: 12px; padding: 16px; text-align:center;">
+                            <p style="color:white; font-weight:700;">🟢 Journey Active</p>
+                            <p id="journey-timer-display" style="color:white; font-size: 24px; font-weight:900;">30:00</p>
+                            <p style="color:rgba(255,255,255,0.8); font-size:12px;">Remaining time</p>
+                        </div>
+                        <button class="btn-primary mt-16" onclick="endJourney()" style="background: var(--green);">
+                            ✅ Reached safely
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SCREEN 8: CHECK-IN TIMER ===== -->
+            <div class="screen" id="checkin-screen">
+                <div class="card">
+                    <button class="back-btn" onclick="showScreen('home')">← Back</button>
+                    <h2 class="text-center mt-8" style="color: var(--purple-light);">⏱️ Check-in Timer</h2>
+                    <p class="text-gray text-center mt-8">Auto SOS will go off when the timer expires</p>
+
+                    <div class="mt-16">
+                        <label class="input-label">In how many minutes will you check in?</label>
+                        <div class="delay-options">
+                            <button class="delay-btn active" onclick="setCheckin(15, this)">15 min</button>
+                            <button class="delay-btn" onclick="setCheckin(30, this)">30 min</button>
+                            <button class="delay-btn" onclick="setCheckin(60, this)">1 hr</button>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary mt-16" onclick="startCheckin()">
+                        ⏱️ Start Timer
+                    </button>
+
+                    <div id="checkin-status" style="display:none;" class="mt-16 text-center">
+                        <div class="score-circle" style="margin: 0 auto;">
+                            <span id="checkin-countdown" class="score-number">15:00</span>
+                        </div>
+                        <p class="text-gray mt-8">check-in in this time</p>
+                        <button class="btn-primary mt-16" onclick="doCheckin()" style="background: var(--green);">
+                            ✅I am okay
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SCREEN 9: FOLLOW DETECTOR ===== -->
+            <div class="screen" id="detector-screen">
+                <div class="card text-center">
+                    <button class="back-btn" onclick="showScreen('home')">← Back</button>
+                    <h2 class="mt-8" style="color: var(--purple-light);">🕵️ Follow Detector</h2>
+                    <p class="text-gray mt-8">Start walking — app will monitor if there is someone following</p>
+
+                    <div id="detector-status" class="mt-16">
+                        <div style="font-size: 60px;">🟢</div>
+                        <p style="color: var(--green); font-size: 18px; font-weight: 700;">Safe — No one is there</p>
+                    </div>
+
+                    <button class="btn-primary mt-16" id="detector-btn" onclick="toggleDetector()">
+                        🕵️ Start Detector
+                    </button>
+
+                    <div id="detector-warning" style="display:none;" class="mt-16">
+                        <div style="background: var(--red); border-radius: 12px; padding: 16px;">
+                            <p style="color:white; font-weight:700; font-size: 18px;">⚠️ Someone is following me!</p>
+                            <button class="btn-danger mt-16" onclick="showScreen('sos'); startSOS()">
+                                🚨Trigger SOS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SCREEN 10: CONTACTS ===== -->
+            <div class="screen" id="contacts-screen">
+                <div class="card">
+                    <button class="back-btn" onclick="showScreen('home')">← Back</button>
+                    <h2 class="text-center mt-8" style="color: var(--purple-light);">👥 My Safety Circle</h2>
+                    <p class="text-gray text-center mt-8">They will get an alert in an emergency</p>
+
+                    <div id="contacts-list" class="mt-16">
+        
+                    </div>
+
+                    <div class="mt-16">
+                        <label class="input-label">Name:</label>
+                        <input type="text" id="contact-name" class="input-field" placeholder="Contact ka naam">
+                        <label class="input-label mt-8">Phone Number:</label>
+                        <input type="tel" id="contact-phone" class="input-field" placeholder="+91 XXXXX XXXXX">
+                        <button class="btn-primary mt-16" onclick="addContact()">
+                            + Add Contacts
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SCREEN 11: COMMUNITY ===== -->
+            <div class="screen" id="community-screen">
+                <div class="card">
+                    <button class="back-btn" onclick="showScreen('home')">← Back</button>
+                    <h2 class="text-center mt-8" style="color: var(--purple-light);">📊 Community Safety</h2>
+                    <p class="text-gray text-center mt-8">Area ka safety report karo</p>
+
+                    <div class="mt-16">
+                        <label class="input-label">Incident Type:</label>
+                        <select id="incident-type" class="input-field">
+                            <option>🚨 Harassment</option>
+                            <option>💡 Poor Lighting</option>
+                            <option>😰 Unsafe Area</option>
+                            <option>🏃 Suspicious Person</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="mt-16">
+                        <label class="input-label">Description (optional):</label>
+                        <textarea id="incident-desc" class="input-field" rows="3" placeholder="What happened..."></textarea>
+                    </div>
+                    <button class="btn-primary mt-16" onclick="reportIncident()">
+                        📍 Report Karo (Anonymous)
+                    </button>
+
+                    <!-- Recent Reports -->
+                    <div class="mt-16">
+                        <h3 style="color: var(--text);">Recent Reports</h3>
+                        <div id="reports-list" class="mt-8">
+                            <div class="report-item">
+                                <span class="text-red">🚨 Harassment</span>
+                                <span class="text-gray" style="font-size:12px;">2 hrs ago — Near Market</span>
+                            </div>
+                            <div class="report-item">
+                                <span class="text-yellow">💡 Poor Lighting</span>
+                                <span class="text-gray" style="font-size:12px;">5 hrs ago — Main Road</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SCREEN 12: DECOY (Fake Battery) ===== -->
+            <div class="screen" id="decoy-screen">
+                <div class="decoy-screen">
+                    <div class="battery-icon">🔋</div>
+                    <p class="battery-text">0%</p>
+                    <p class="battery-sub">Connect charger to use phone</p>
+                    <!-- Background mein recording chal rahi hai! -->
+                </div>
+            </div>
+
+            <!-- ===== SCREEN 13: PROFILE ===== -->
+            <div class="screen" id="profile-screen">
+                <div class="card">
+                    <button class="back-btn" onclick="showScreen('home')">← Back</button>
+                    <h2 class="text-center mt-8" style="color: var(--purple-light);">👤 My Profile</h2>
+
+                    <div class="profile-avatar text-center mt-16">
+                        <div style="font-size: 60px;">👩</div>
+                    </div>
+
+                    <div class="mt-16">
+                        <label class="input-label">Naam:</label>
+                        <input type="text" id="profile-name" class="input-field" placeholder="Write your name here">
+                        <label class="input-label mt-8">Blood Group:</label>
+                        <select id="profile-blood" class="input-field">
+                            <option>A+</option><option>A-</option>
+                            <option>B+</option><option>B-</option>
+                            <option>O+</option><option>O-</option>
+                            <option>AB+</option><option>AB-</option>
+                        </select>
+                        <label class="input-label mt-8">Medical Info:</label>
+                        <input type="text" id="profile-medical" class="input-field" placeholder="any allergy or condition?">
+                        <button class="btn-primary mt-16" onclick="saveProfile()">
+                            💾 Save Karo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        <!-- ========== MAIN CONTENT END ========== -->
+
+        <!-- ========== BOTTOM NAV ========== -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active"
+                data-screen="home"
+                onclick="showScreen('home')">
+                <span>🏠</span>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn"
+                data-screen="map"
+                onclick="showScreen('map')">
+                <span>🗺️</span>
+                <span>Map</span>
+            </button>
+            <button class="nav-btn"
+                data-screen="journey"
+                onclick="showScreen('journey')">
+                <span>🚶</span>
+                <span>Journey</span>
+            </button>
+            <button class="nav-btn"
+                data-screen="contacts"
+                onclick="showScreen('contacts')">
+                <span>👥</span>
+                <span>Circle</span>
+            </button>
+            <button class="nav-btn"
+                data-screen="community"
+                onclick="showScreen('community')">
+                <span>📊</span>
+                <span>Community</span>
+            </button>
+        </nav>
+
+    </div>
+    <!-- JS file — -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

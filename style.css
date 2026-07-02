@@ -1,0 +1,743 @@
+/*============================================Reset====================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+ 
+/* ===== ROOT VARIABLES ===== */
+:root {
+    --bg-dark: #0a0a1a;
+    --bg-card: #12122a;
+    --bg-nav: #0d0d20;
+    --purple: #7c3aed;
+    --purple-light: #a855f7;
+    --red: #ef4444;
+    --green: #22c55e;
+    --yellow: #eab308;
+    --blue: #3b82f6;
+    --white: #ffffff;
+    --gray: #94a3b8;
+    --text: #e2e8f0;
+    --border: #1e1e3a;
+}
+ 
+/* ===== BODY ===== */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+ 
+/* ===== APP CONTAINER ===== */
+.app-container {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    background: var(--bg-dark);
+    overflow: hidden;
+}
+ 
+/* ============================================
+   HEADER
+   ============================================ */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+ 
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+ 
+.shield-icon {
+    font-size: 24px;
+}
+ 
+.app-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--purple-light);
+    letter-spacing: 1px;
+}
+ 
+.profile-btn {
+    background: var(--purple);
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+ 
+.profile-btn:hover {
+    transform: scale(1.1);
+}
+ 
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+.main-content {
+    padding-bottom: 80px;
+    overflow-y: auto;
+    height: calc(100vh - 60px);
+}
+ 
+/* ============================================
+   SCREEN SYSTEM
+   ============================================ */
+.screen {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+ 
+.screen.active {
+    display: block;
+}
+ 
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* ============================================
+   SAFETY CARD
+   ============================================ */
+.safety-card {
+    margin: 16px;
+    padding: 20px;
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    text-align: center;
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.15);
+}
+ 
+.location-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 16px;
+}
+ 
+.score-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    flex-direction: column;
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
+}
+ 
+.score-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+}
+ 
+.score-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+}
+ 
+.score-message {
+    font-size: 14px;
+    color: var(--yellow);
+    font-weight: 500;
+    margin-top: 8px;
+}
+ 
+/* ============================================
+   QUICK ACTIONS
+   ============================================ */
+.quick-actions {
+    padding: 0 16px;
+    margin-bottom: 16px;
+}
+ 
+.section-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+ 
+.actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+ 
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    min-height: 90px;
+}
+ 
+.action-btn:active {
+    transform: scale(0.95);
+}
+ 
+.btn-icon {
+    font-size: 28px;
+}
+ 
+.btn-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+}
+ 
+/* Individual button colors */
+.sos-btn {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+}
+ 
+.call-btn {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+}
+ 
+.route-btn {
+    background: linear-gradient(135deg, #15803d, #22c55e);
+    box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
+}
+ 
+.checkin-btn {
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+}
+ 
+.detector-btn {
+    background: linear-gradient(135deg, #b45309, #f59e0b);
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+}
+ 
+.video-btn {
+    background: linear-gradient(135deg, #0e7490, #06b6d4);
+    box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
+}
+ 
+.journey-btn {
+    background: linear-gradient(135deg, #065f46, #10b981);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+}
+ 
+.community-btn {
+    background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+}
+ 
+/* ============================================
+   BOTTOM NAV
+   ============================================ */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    display: flex;
+    justify-content: space-around;
+    background: var(--bg-nav);
+    border-top: 1px solid var(--border);
+    padding: 8px 0 16px;
+    z-index: 999;
+}
+ 
+.nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-size: 10px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: color 0.2s;
+}
+ 
+.nav-btn span:first-child {
+    font-size: 20px;
+}
+ 
+.nav-btn.active {
+    color: var(--purple-light);
+}
+ 
+/* ============================================
+   CARD (Reusable)
+   ============================================ */
+.card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 16px;
+    border: 1px solid var(--border);
+}
+ 
+/* ============================================
+   BACK BUTTON
+   ============================================ */
+.back-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--gray);
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+ 
+.back-btn:hover {
+    color: var(--text);
+}
+ 
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: block;
+}
+ 
+.btn-primary:hover {
+    background: var(--purple-light);
+}
+ 
+.btn-primary:active {
+    transform: scale(0.98);
+}
+ 
+.btn-danger {
+    width: 100%;
+    padding: 14px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s;
+    display: block;
+}
+ 
+.btn-danger:active {
+    transform: scale(0.98);
+}
+ 
+/* ============================================
+   FORM INPUTS
+   ============================================ */
+.input-label {
+    display: block;
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+ 
+.input-field {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+ 
+.input-field:focus {
+    border-color: var(--purple);
+}
+ 
+textarea.input-field {
+    resize: none;
+}
+ 
+select.input-field option {
+    background: var(--bg-card);
+}
+ 
+/* ============================================
+   DELAY OPTIONS (Fake Call)
+   ============================================ */
+.delay-options {
+    display: flex;
+    gap: 10px;
+}
+ 
+.delay-btn {
+    flex: 1;
+    padding: 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--gray);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+ 
+.delay-btn.active {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+}
+ 
+/* ============================================
+   FAKE CALL INCOMING SCREEN
+   ============================================ */
+.fake-call-screen {
+    background: linear-gradient(180deg, #1a1a2e 0%, #0a0a1a 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 20px 50px;
+    text-align: center;
+}
+ 
+.fake-call-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+ 
+.fake-call-label {
+    color: var(--gray);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+ 
+.fake-caller-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    box-shadow: 0 0 0 8px rgba(124, 58, 237, 0.2),
+                0 0 0 16px rgba(124, 58, 237, 0.1);
+    animation: ring 1.5s infinite;
+}
+ 
+@keyframes ring {
+    0%   { box-shadow: 0 0 0 0 rgba(124,58,237,0.4), 0 0 0 0 rgba(124,58,237,0.2); }
+    100% { box-shadow: 0 0 0 20px rgba(124,58,237,0), 0 0 0 40px rgba(124,58,237,0); }
+}
+ 
+.fake-caller-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+}
+ 
+.fake-call-number {
+    color: var(--gray);
+    font-size: 14px;
+}
+ 
+.fake-call-actions {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+ 
+.call-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+ 
+.call-action-btn span:first-child {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+ 
+.decline-btn span:first-child {
+    background: var(--red);
+}
+ 
+.accept-btn span:first-child {
+    background: var(--green);
+}
+ 
+/* ============================================
+   FAKE VIDEO CALL
+   ============================================ */
+.video-call-container {
+    position: relative;
+    background: #1a1a2e;
+    border-radius: 16px;
+    height: 300px;
+    overflow: hidden;
+}
+ 
+.fake-video-bg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a2e, #2d1b69);
+}
+ 
+.fake-video-person {
+    font-size: 80px;
+}
+ 
+.self-video {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 70px;
+    height: 90px;
+    background: #0a0a1a;
+    border-radius: 10px;
+    border: 2px solid var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+ 
+.video-call-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+ 
+.video-ctrl-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+ 
+.video-ctrl-btn:first-child {
+    background: var(--red);
+}
+ 
+.video-ctrl-btn:active {
+    transform: scale(0.9);
+}
+ 
+/* ============================================
+   DECOY SCREEN (Fake Battery)
+   ============================================ */
+.decoy-screen {
+    background: black;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+ 
+.battery-icon {
+    font-size: 80px;
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+ 
+.battery-text {
+    font-size: 48px;
+    font-weight: 300;
+    color: #444;
+}
+ 
+.battery-sub {
+    font-size: 14px;
+    color: #333;
+}
+ 
+/* ============================================
+   REPORT ITEM (Community)
+   ============================================ */
+.report-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: var(--bg-dark);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+}
+ 
+/* ============================================
+   CONTACT ITEM
+   ============================================ */
+.contact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: var(--bg-dark);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+}
+ 
+.contact-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+ 
+.contact-item-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+ 
+.contact-item-phone {
+    font-size: 12px;
+    color: var(--gray);
+}
+ 
+.contact-delete-btn {
+    background: none;
+    border: none;
+    color: var(--red);
+    font-size: 18px;
+    cursor: pointer;
+}
+ 
+/* ============================================
+   SOS PULSE ANIMATION
+   ============================================ */
+@keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+ 
+@keyframes sosPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70%  { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+ 
+/* ============================================
+   MAP SCREEN
+   ============================================ */
+#map {
+    height: 380px;
+    border-radius: 16px;
+    margin: 0 16px;
+    border: 1px solid var(--border);
+}
+ 
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.text-center { text-align: center; }
+.text-gray   { color: var(--gray); }
+.text-green  { color: var(--green); }
+.text-red    { color: var(--red); }
+.text-yellow { color: var(--yellow); }
+ 
+.mt-8  { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-8  { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+ 
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+::-webkit-scrollbar {
+    width: 4px;
+}
+ 
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+ 
+::-webkit-scrollbar-thumb {
+    background: var(--purple);
+    border-radius: 4px;
+}
+ 
+/* ============================================
+   MOBILE RESPONSIVE
+   ============================================ */
+@media (max-width: 430px) {
+    .app-container {
+        max-width: 100%;
+    }
+ 
+    .bottom-nav {
+        max-width: 100%;
+    }
+}
